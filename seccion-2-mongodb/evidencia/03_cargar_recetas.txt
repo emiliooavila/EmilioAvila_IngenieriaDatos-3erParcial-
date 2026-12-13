@@ -1,0 +1,60 @@
+==========================================================
+ 03 · Cargando 10000 recetas de prueba
+==========================================================
+Colección 'recetas' limpia. Documentos actuales: 0
+Catálogo cargado en memoria: 2000 pacientes, 10 médicos, 15 medicamentos.
+  Lote insertado:   1000 / 10000   (51 ms)
+  Lote insertado:   2000 / 10000   (37 ms)
+  Lote insertado:   3000 / 10000   (41 ms)
+  Lote insertado:   4000 / 10000   (40 ms)
+  Lote insertado:   5000 / 10000   (35 ms)
+  Lote insertado:   6000 / 10000   (35 ms)
+  Lote insertado:   7000 / 10000   (36 ms)
+  Lote insertado:   8000 / 10000   (33 ms)
+  Lote insertado:   9000 / 10000   (35 ms)
+  Lote insertado:  10000 / 10000   (36 ms)
+
+==========================================================
+ Carga terminada
+==========================================================
+  Recetas insertadas ........ 10000
+  Tiempo total .............. 564 ms (17730 docs/s)
+  Pacientes distintos ....... 1987
+  Promedio de medicamentos .. 1.61 por receta
+  Índices actuales .......... _id_, uq_folio
+
+Ejemplo de receta generada:
+{
+  "_id": {
+    "$oid": "6b1f1ec898cc05e1d3effaa5"
+  },
+  "folio": "REC-2026-005320",
+  "fecha": {
+    "$date": "2026-09-12T17:16:57Z"
+  },
+  "sucursal": "Zacatecas",
+  "paciente": {
+    "paciente_id": "PAC-000437",
+    "nombre": "Emilio Hernández González",
+    "fecha_nacimiento": {
+      "$date": "1999-11-03T00:00:00Z"
+    }
+  },
+  "medico": {
+    "medico_id": "MED-008",
+    "nombre": "Dr. Óscar Fonseca Peña",
+    "cedula_profesional": "8100959"
+  },
+  "medicamentos": [
+    {
+      "medicamento_id": "MEDIC-003",
+      "nombre": "Ibuprofeno 400 mg",
+      "dosis": "1 tableta",
+      "frecuencia": "cada 8 horas",
+      "duracion_dias": 10,
+      "cantidad": 30
+    }
+  ],
+  "estado": "surtida",
+  "total_medicamentos": 1
+}

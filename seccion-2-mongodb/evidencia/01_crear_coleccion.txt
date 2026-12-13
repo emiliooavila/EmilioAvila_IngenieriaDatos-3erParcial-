@@ -1,0 +1,16 @@
+==========================================================
+ 01 · Creando la base de datos farmabajio
+==========================================================
+Base de datos reiniciada.
+Colección 'recetas' creada con validador $jsonSchema.
+Pacientes sembrados: 2000
+Médicos sembrados: 10
+Medicamentos de catálogo sembrados: 15
+
+Resumen:
+  recetas ................ 0 (vacía, lista para validar)
+  pacientes .............. 2000
+  medicos ................ 10
+  medicamentos_catalogo .. 15
+
+Validación activa: validationLevel = strict, validationAction = error

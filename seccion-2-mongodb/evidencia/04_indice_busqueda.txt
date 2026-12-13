@@ -1,0 +1,40 @@
+==========================================================
+ 04 · Búsqueda por paciente: antes y después del índice
+==========================================================
+Consulta: { "paciente.paciente_id": "PAC-000437" } ordenada por fecha descendente
+Recetas del paciente PAC-000437: 3
+Índices actuales: _id_, uq_folio
+
+--- ANTES de crear el índice ---
+  Plan ganador ....... SORT -> COLLSCAN
+  Docs devueltos ..... 3
+  Docs examinados .... 10000
+  Claves examinadas .. 0
+  Tiempo ............. 6 ms
+
+  Prueba de volumen:
+  200 búsquedas sin índice: 1258.4 ms para 200 consultas (6.29 ms/consulta, 999 documentos devueltos)
+
+--- Creando índice compuesto { paciente.paciente_id: 1, fecha: -1 } ---
+  Índice 'idx_paciente_fecha' creado en 47 ms
+
+--- DESPUÉS de crear el índice ---
+  Plan ganador ....... FETCH -> IXSCAN
+  Docs devueltos ..... 3
+  Docs examinados .... 3
+  Claves examinadas .. 3
+  Tiempo ............. 1 ms
+
+  Prueba de volumen:
+  200 búsquedas con índice: 256.8 ms para 200 consultas (1.28 ms/consulta, 999 documentos devueltos)
+
+--- Índices de la colección ---
+  {"_id":1}  ->  _id_
+  {"folio":1}  ->  uq_folio (único)
+  {"paciente.paciente_id":1,"fecha":-1}  ->  idx_paciente_fecha
+
+Documentos en la colección: 10000
+Tamaño de datos .......... 6.07 MB
+Tamaño de índices ........ 224.0 KB
+  idx_folio (uq_folio) ... 4.0 KB
+  idx_paciente_fecha ..... 216.0 KB

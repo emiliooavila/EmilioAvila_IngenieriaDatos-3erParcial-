@@ -1,0 +1,56 @@
+==========================================================
+ 02 · Demostración de la validación de 'recetas'
+==========================================================
+Documentos válidos en la colección antes de empezar: 0
+
+----------------------------------------------------------
+CASO 1 · Receta sin paciente
+----------------------------------------------------------
+RESULTADO: RECHAZADO por MongoDB.
+  code    : 121
+  mensaje : Document failed validation
+  reglas incumplidas:
+    - required -> faltan: paciente
+
+----------------------------------------------------------
+CASO 2 · Receta con arreglo 'medicamentos' vacío
+----------------------------------------------------------
+RESULTADO: RECHAZADO por MongoDB.
+  code    : 121
+  mensaje : Document failed validation
+  reglas incumplidas:
+    - properties
+        - propiedad -> campo 'medicamentos'
+            - minItems (array did not match specified length: [])
+        - propiedad -> campo 'total_medicamentos'
+            - minimum (comparison failed: 0)
+
+----------------------------------------------------------
+CASO 3 · Receta sin médico
+----------------------------------------------------------
+RESULTADO: RECHAZADO por MongoDB.
+  code    : 121
+  mensaje : Document failed validation
+  reglas incumplidas:
+    - required -> faltan: medico
+
+----------------------------------------------------------
+CASO 4 · Receta con un medicamento sin dosis
+----------------------------------------------------------
+RESULTADO: RECHAZADO por MongoDB.
+  code    : 121
+  mensaje : Document failed validation
+  reglas incumplidas:
+    - properties
+        - propiedad -> campo 'medicamentos'
+            - items (At least one item did not match the sub-schema)
+                - required -> faltan: dosis
+
+----------------------------------------------------------
+CASO 5 · Receta completa (válida)
+----------------------------------------------------------
+RESULTADO: ACEPTADO. _id = 6b1f1ec771e1cfae4bfafc41
+
+==========================================================
+Documentos en 'recetas' al terminar: 1 (solo la receta válida)
+==========================================================
