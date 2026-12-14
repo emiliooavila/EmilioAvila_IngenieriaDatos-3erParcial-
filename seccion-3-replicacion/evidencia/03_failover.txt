@@ -1,0 +1,43 @@
+==========================================================
+ III.3 · Failover: apagar el primario y observar la elección
+==========================================================
+Primario actual: mongo1:27017 (farmabajio-rs1)
+Nodo observador: mongo2 (farmabajio-rs2)
+
+--- Estado antes del failover ---
+  mongo1:27017       PRIMARY  (health=1)
+  mongo2:27017       SECONDARY  (health=1)
+  mongo3:27017       SECONDARY  (health=1)
+
+--- Apagando el primario (farmabajio-rs1) ---
+Nuevo primario: mongo2:27017
+Tiempo hasta tener primario nuevo: 5483 ms (~5.5 s)
+
+--- Estado del set con el primario anterior apagado ---
+  mongo1:27017       (not reachable/healthy)  (health=0)
+  mongo2:27017       PRIMARY  (health=1)
+  mongo3:27017       SECONDARY  (health=1)
+  primario actual -> mongo2:27017
+
+--- Insertando una receta nueva en el primario elegido ---
+Recetas en el nuevo primario: 6
+
+--- Volviendo a encender el primario anterior (farmabajio-rs1) ---
+Estado al volver: SECONDARY
+Tiempo hasta quedar como secundario: 3132 ms (~3.1 s)
+Recetas visibles en el nodo que volvió: 6 (incluye REC-2026-RS006)
+¿Volvió como primario? NO
+
+--- Estado final del replica set ---
+  mongo1:27017       SECONDARY  (health=1)
+  mongo2:27017       PRIMARY  (health=1)
+  mongo3:27017       SECONDARY  (health=1)
+  primario actual -> mongo2:27017
+
+==========================================================
+ Failover completado
+  Primario apagado ....... mongo1:27017
+  Nuevo primario ......... mongo2:27017
+  Tiempo de elección ..... 5.5 s
+  Nodo reintegrado ....... mongo1:27017 como SECONDARY
+==========================================================

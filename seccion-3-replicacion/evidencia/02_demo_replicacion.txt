@@ -1,0 +1,27 @@
+==========================================================
+ III.2 · Escritura en el primario y lectura en secundarios
+==========================================================
+Nodo conectado ......... mongo1:27017
+Primario del set ....... mongo1:27017
+¿Este nodo es primario? true
+Secundarios ............ mongo2:27017, mongo3:27017
+
+Recetas insertadas en el primario (w:majority): 5 en 43 ms
+Total en el primario: 5
+
+Comprobando la copia en cada secundario...
+
+  Secundario mongo2:27017:
+    estado .......... SECONDARY
+    recetas visibles  5 (sincronizadas en ~10 ms)
+    ejemplo leído ... {"folio":"REC-2026-RS002","paciente":{"nombre":"Jorge Salinas Cruz"},"medicamentos":[{"nombre":"Amoxicilina 500 mg"},{"nombre":"Paracetamol 500 mg"}]}
+
+  Secundario mongo3:27017:
+    estado .......... SECONDARY
+    recetas visibles  5 (sincronizadas en ~9 ms)
+    ejemplo leído ... {"folio":"REC-2026-RS002","paciente":{"nombre":"Jorge Salinas Cruz"},"medicamentos":[{"nombre":"Amoxicilina 500 mg"},{"nombre":"Paracetamol 500 mg"}]}
+
+Estado del replica set:
+  mongo1:27017       PRIMARY    health=1
+  mongo2:27017       SECONDARY  health=1
+  mongo3:27017       SECONDARY  health=1

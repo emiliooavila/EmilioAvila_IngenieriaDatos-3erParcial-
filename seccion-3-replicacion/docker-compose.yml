@@ -1,0 +1,53 @@
+services:
+  mongo1:
+    image: mongo:8
+    container_name: farmabajio-rs1
+    hostname: mongo1
+    command: ["mongod", "--replSet", "rsFarmabajio", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./:/work:ro
+      - rs1_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ping:1}).ok' >/dev/null"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  mongo2:
+    image: mongo:8
+    container_name: farmabajio-rs2
+    hostname: mongo2
+    command: ["mongod", "--replSet", "rsFarmabajio", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27018:27017"
+    volumes:
+      - ./:/work:ro
+      - rs2_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ping:1}).ok' >/dev/null"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  mongo3:
+    image: mongo:8
+    container_name: farmabajio-rs3
+    hostname: mongo3
+    command: ["mongod", "--replSet", "rsFarmabajio", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27019:27017"
+    volumes:
+      - ./:/work:ro
+      - rs3_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ping:1}).ok' >/dev/null"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  rs1_data:
+  rs2_data:
+  rs3_data:

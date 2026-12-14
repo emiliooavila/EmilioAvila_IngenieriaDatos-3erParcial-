@@ -1,0 +1,27 @@
+==========================================================
+ III.1 · Iniciando el replica set rsFarmabajio
+==========================================================
+Enviando rs.initiate()...
+{
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797206286, i: 1 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797206286, i: 1 })
+}
+
+Primario elegido en 11094 ms: mongo1:27017
+
+Miembros del replica set:
+  mongo1:27017       PRIMARY    health=1
+  mongo2:27017       SECONDARY  health=1
+  mongo3:27017       SECONDARY  health=1
+
+Configuración relevante:
+  nombre del set ........ rsFarmabajio
+  electionTimeoutMillis . 10000
+  intervalo de heartbeat  2000 ms

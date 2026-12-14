@@ -1,0 +1,31 @@
+==========================================================
+ III.4 · Demostración: dos de tres nodos apagados
+==========================================================
+Primario actual ....... mongo2:27017
+Nodo que queda vivo ... mongo1:27017
+Nodos que se apagan ... farmabajio-rs2 farmabajio-rs3
+
+--- Apagando dos nodos ---
+--- Estado con un solo nodo vivo ---
+  nodo ................ mongo1:27017
+  ¿es primario? ....... false
+  primario conocido ... (ninguno)
+  ¿es secundario? ..... true
+  mongo1:27017       SECONDARY  (health=1)
+  mongo2:27017       (not reachable/healthy)  (health=0)
+  mongo3:27017       (not reachable/healthy)  (health=0)
+
+--- Intentando insertar una receta en el único nodo vivo ---
+RESULTADO: escritura RECHAZADA por MongoDB
+  code    : 10107
+  codeName: NotWritablePrimary
+  mensaje : not primary
+
+--- Volviendo a encender los dos nodos ---
+Primario de nuevo en línea: mongo1:27017
+Tiempo de recuperación: 5 s
+
+--- Estado final ---
+  mongo1:27017       PRIMARY  (health=1)
+  mongo2:27017       SECONDARY  (health=1)
+  mongo3:27017       SECONDARY  (health=1)
