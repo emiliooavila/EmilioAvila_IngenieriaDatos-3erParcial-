@@ -1,0 +1,36 @@
+==========================================================
+ IV.1 · Registrando los shards en el clúster
+==========================================================
+{
+  shardAdded: 'rsShard1',
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797208540, i: 58 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797208540, i: 58 })
+}
+{
+  shardAdded: 'rsShard2',
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797208541, i: 36 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797208541, i: 36 })
+}
+
+Shards reconocidos por el clúster:
+  rsShard1   host=rsShard1/shard1:27017
+  rsShard2   host=rsShard2/shard2:27017
+  total de shards: 2
+
+Versión del clúster (mongos y config server):
+  mongos ......... 8.3.17
+  config server .. 8.3.17

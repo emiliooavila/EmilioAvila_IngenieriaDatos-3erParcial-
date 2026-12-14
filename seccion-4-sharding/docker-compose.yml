@@ -1,0 +1,76 @@
+services:
+  # ---------- Config server (CSRS de un solo nodo) ----------
+  configsvr:
+    image: mongo:8
+    container_name: fb-config
+    hostname: configsvr
+    command: ["mongod", "--configsvr", "--replSet", "rsConfig", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27021:27017"
+    volumes:
+      - ./:/work:ro
+      - config_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ping:1}).ok' >/dev/null"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  # ---------- Shard 1 (replica set de un solo nodo) ----------
+  shard1:
+    image: mongo:8
+    container_name: fb-shard1
+    hostname: shard1
+    command: ["mongod", "--shardsvr", "--replSet", "rsShard1", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27022:27017"
+    volumes:
+      - ./:/work:ro
+      - shard1_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ping:1}).ok' >/dev/null"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  # ---------- Shard 2 (replica set de un solo nodo) ----------
+  shard2:
+    image: mongo:8
+    container_name: fb-shard2
+    hostname: shard2
+    command: ["mongod", "--shardsvr", "--replSet", "rsShard2", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27023:27017"
+    volumes:
+      - ./:/work:ro
+      - shard2_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ping:1}).ok' >/dev/null"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  # ---------- Router (mongos) ----------
+  mongos:
+    image: mongo:8
+    container_name: fb-mongos
+    hostname: mongos
+    command: ["mongos", "--configdb", "rsConfig/configsvr:27017", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27020:27017"
+    volumes:
+      - ./:/work:ro
+    depends_on:
+      - configsvr
+      - shard1
+      - shard2
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ping:1}).ok' >/dev/null"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+volumes:
+  config_data:
+  shard1_data:
+  shard2_data:

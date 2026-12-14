@@ -1,0 +1,51 @@
+==========================================================
+ IV.1 · Inicializando config server y shards
+==========================================================
+Los tres procesos mongod responden.
+
+--- rsConfig (configsvr) ---
+{
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797208528, i: 1 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797208528, i: 1 })
+}
+rsConfig listo. Primario: configsvr:27017 (515 ms)
+
+--- rsShard1 (shard1) ---
+{
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797208529, i: 1 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797208529, i: 1 })
+}
+rsShard1 listo. Primario: shard1:27017 (510 ms)
+
+--- rsShard2 (shard2) ---
+{
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797208531, i: 1 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797208531, i: 1 })
+}
+rsShard2 listo. Primario: shard2:27017 (511 ms)
+
+--- Resumen ---
+  configsvr:27017  set=rsConfig  primario=true
+  shard1:27017  set=rsShard1  primario=true
+  shard2:27017  set=rsShard2  primario=true

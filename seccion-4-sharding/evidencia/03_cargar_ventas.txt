@@ -1,0 +1,70 @@
+==========================================================
+ IV.2 · Colección 'ventas' repartida con folio hasheado
+==========================================================
+Creando shard key hasheada sobre folio...
+{
+  collectionsharded: 'farmabajio.ventas',
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797208542, i: 67 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797208542, i: 66 })
+}
+  colección shardeada: farmabajio.ventas
+  shard key .......... {"folio":"hashed"}
+  particionada ....... sí
+
+Cargando 50000 ventas...
+   10000 / 50000
+   20000 / 50000
+   30000 / 50000
+   40000 / 50000
+   50000 / 50000
+
+Carga terminada: 50000 ventas en 1484 ms (33693 docs/s)
+
+Esperando a que el balanceador estabilice la distribución...
+
+Documentos por shard (collStats):
+  rsShard2   docs=25118
+  rsShard1   docs=24882
+
+Distribución detallada (getShardDistribution):
+Shard rsShard1 at rsShard1/shard1:27017
+{
+  data: '3.01MiB',
+  docs: 24882,
+  chunks: 1,
+  'estimated data per chunk': '3.01MiB',
+  'estimated docs per chunk': 24882
+}
+---
+Shard rsShard2 at rsShard2/shard2:27017
+{
+  data: '3.04MiB',
+  docs: 25118,
+  chunks: 1,
+  'estimated data per chunk': '3.04MiB',
+  'estimated docs per chunk': 25118
+}
+---
+Totals
+{
+  data: '6.05MiB',
+  docs: 50000,
+  chunks: 2,
+  'Shard rsShard1': [
+    '49.76 % data',
+    '49.76 % docs in cluster',
+    '126B avg obj size on shard'
+  ],
+  'Shard rsShard2': [
+    '50.23 % data',
+    '50.23 % docs in cluster',
+    '126B avg obj size on shard'
+  ]
+}
